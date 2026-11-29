@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <title>LeetCode Friends - Account</title>
+  <style>
+    html, body { margin: 0; background: #2a3040; }
+    body { padding: 10px 12px; box-sizing: border-box; color: #e5e7eb; font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    /* Standalone tab (window.top === window): centre it and give it a sensible width. */
+    body.tab { max-width: 380px; margin: 40px auto; border: 1px solid #3b4252; border-radius: 10px; padding: 16px; }
+    b { display: block; font-size: 14px; }
+    p { margin: 6px 0; color: #cbd5e1; }
+    input { display: block; width: 100%; box-sizing: border-box; margin: 4px 0; padding: 6px 8px; border-radius: 6px; border: 1px solid #3b4252; background: #151922; color: #e5e7eb; font-size: 13px; }
+    input:focus { outline: 2px solid #2563eb; outline-offset: -1px; }
+    .row { margin-top: 6px; display: flex; gap: 10px; align-items: center; }
+    button.primary { background: #2563eb; color: #fff; border: 0; border-radius: 6px; padding: 7px 12px; cursor: pointer; font-size: 13px; }
+    button.primary:disabled { opacity: .6; cursor: default; }
+    button.link { background: none; border: 0; color: #60a5fa; cursor: pointer; padding: 0; font-size: 12px; text-decoration: underline; }
+    .msg { margin-top: 6px; color: #cbd5e1; min-height: 1em; }
+    .msg.err { color: #f87171; }
+  </style>
+</head>
+<body>
+  <div id="card">Checking…</div>
+  <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <title>LeetCode Friends - Add friend</title>
+  <style>
+    html, body { margin: 0; background: #2a3040; }
+    body { color: #e5e7eb; font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    form { display: flex; gap: 6px; }
+    input { flex: 1; min-width: 0; padding: 6px 8px; border-radius: 6px; border: 1px solid #3b4252; background: #151922; color: #e5e7eb; font-size: 13px; }
+    input:focus { outline: 2px solid #2563eb; outline-offset: -1px; }
+    button { background: #2563eb; color: #fff; border: 0; border-radius: 6px; padding: 6px 10px; cursor: pointer; font-size: 13px; white-space: nowrap; }
+    button:disabled { opacity: .6; cursor: default; }
+  </style>
+</head>
+<body>
+  <form id="f" autocomplete="off">
+    <input id="name" name="friend" type="text" placeholder="Friend's username" maxlength="40" autocomplete="off" spellcheck="false" required>
+    <button id="go" type="submit">Send request</button>
+  </form>
+  <script src="friend-add.js"></script>
+</body>
+</html>

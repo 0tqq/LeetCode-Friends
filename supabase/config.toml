@@ -1,0 +1,2 @@
+[functions.verify-identity]
+verify_jwt = true

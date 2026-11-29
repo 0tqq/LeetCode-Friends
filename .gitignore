@@ -1,0 +1,8 @@
+node_modules/
+package.json
+package-lock.json
+.env
+.env.*
+supabase/.temp/
+*.zip
+.DS_Store

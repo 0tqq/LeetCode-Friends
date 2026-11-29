@@ -1,0 +1,477 @@
+/* ---------- V1.7.3: Frameless Distinct Bots, Customization, Stats & Quiet Mode ---------- */
+#lcf-root {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  font: 13px/1.4 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#lcf-root.lcf-pet-disabled #lcf-toggle {
+  display: none;
+}
+
+#lcf-toggle.lcf-pet-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--lcf-pet-box, 74px);
+  height: var(--lcf-pet-box, 74px);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+  overflow: visible;
+  transition: transform 0.16s ease;
+}
+
+#lcf-toggle.lcf-pet-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+#lcf-toggle.lcf-pet-btn:focus,
+#lcf-toggle.lcf-pet-btn:focus-visible {
+  outline: none;
+  border: 0;
+  box-shadow: none;
+}
+
+#lcf-toggle.lcf-pet-btn.lcf-dragging {
+  cursor: grabbing;
+  transform: scale(1.07);
+  transition: none;
+}
+
+#lcf-count.lcf-pet-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #6d28d9;
+  color: #ffffff;
+  border: 2px solid #0f172a;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  text-align: center;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+#lcf-count.lcf-pet-badge:empty {
+  display: none;
+}
+
+.lcf-pet-stage {
+  position: relative;
+  width: var(--lcf-pet-size, 68px);
+  height: var(--lcf-pet-size, 68px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.lcf-pet-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+}
+
+/* Speech bubble */
+#lcf-pet-bubble {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--lcf-pet-box, 74px) + 10px);
+  width: 256px;
+  max-width: calc(100vw - 32px);
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(24, 24, 37, 0.97);
+  border: 1px solid rgba(167, 139, 250, 0.55);
+  color: #f3f4f6;
+  font-size: 12px;
+  line-height: 1.38;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#lcf-pet-bubble[hidden] {
+  display: none;
+}
+
+#lcf-pet-bubble.lcf-bubble-accept {
+  border-color: rgba(52, 211, 153, 0.8);
+  background: linear-gradient(160deg, rgba(16, 48, 38, 0.97), rgba(15, 23, 42, 0.98));
+}
+
+#lcf-pet-bubble.lcf-bubble-reject {
+  border-color: rgba(251, 113, 133, 0.8);
+  background: linear-gradient(160deg, rgba(56, 20, 34, 0.97), rgba(15, 23, 42, 0.98));
+}
+
+#lcf-root.lcf-panel-down #lcf-pet-bubble {
+  bottom: auto;
+  top: calc(var(--lcf-pet-box, 74px) + 10px);
+}
+
+#lcf-root.lcf-panel-left #lcf-pet-bubble {
+  right: auto;
+  left: 0;
+}
+
+/* Idle states */
+.lcf-pet-stage.lcf-idle-bob .lcf-pet-svg {
+  animation: lcfPetBob 2.8s ease-in-out infinite;
+}
+
+.lcf-pet-stage.lcf-idle-look .lcf-pet-face-group {
+  animation: lcfPetLook 2.4s ease-in-out 1;
+}
+
+.lcf-pet-stage.lcf-idle-sleep .lcf-pet-svg {
+  animation: lcfPetSleepBreath 3.5s ease-in-out infinite;
+}
+
+.lcf-pet-eye-open {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.lcf-pet-stage.lcf-blinking .lcf-pet-eye-open,
+.lcf-pet-stage.lcf-idle-sleep .lcf-pet-eye-open {
+  transform: scaleY(0.12);
+  opacity: 0.45;
+}
+
+.lcf-pet-eye-closed {
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+
+.lcf-pet-stage.lcf-idle-sleep .lcf-pet-eye-closed {
+  opacity: 1;
+}
+
+.lcf-pet-zzz {
+  opacity: 0;
+  font-size: 11px;
+  font-weight: 700;
+  fill: #c4b5fd;
+  pointer-events: none;
+}
+
+.lcf-pet-stage.lcf-idle-sleep .lcf-pet-zzz {
+  animation: lcfPetZzz 2.6s ease-in-out infinite;
+}
+
+/* Reaction animations */
+.lcf-pet-fx {
+  position: absolute;
+  inset: -12px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.lcf-pet-stage.lcf-react-jump .lcf-pet-svg {
+  animation: lcfReactJump 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 2;
+}
+
+.lcf-pet-stage.lcf-react-dance .lcf-pet-svg {
+  animation: lcfReactDance 0.65s ease-in-out 3;
+}
+
+.lcf-pet-stage.lcf-react-spin .lcf-pet-svg {
+  animation: lcfReactSpin 0.85s cubic-bezier(0.22, 1, 0.36, 1) 2;
+}
+
+.lcf-pet-stage.lcf-react-confetti .lcf-pet-fx {
+  opacity: 1;
+  animation: lcfFxBurst 1.6s ease-out forwards;
+}
+
+.lcf-pet-stage.lcf-react-sad .lcf-pet-svg {
+  animation: lcfReactSad 1.3s ease-in-out 1;
+}
+
+.lcf-pet-stage.lcf-react-fall .lcf-pet-svg {
+  animation: lcfReactFall 1.35s ease-in-out 1;
+}
+
+.lcf-pet-stage.lcf-react-shake .lcf-pet-svg {
+  animation: lcfReactShake 0.45s ease-in-out 3;
+}
+
+@keyframes lcfPetBob {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(1.2deg); }
+}
+
+@keyframes lcfPetSleepBreath {
+  0%, 100% { transform: translateY(1px) scale(1, 1); }
+  50% { transform: translateY(2px) scale(1.03, 0.96); }
+}
+
+@keyframes lcfPetLook {
+  0% { transform: translate(0px, 0px); }
+  25% { transform: translate(-2.4px, -0.6px); }
+  65% { transform: translate(2.4px, 0.5px); }
+  100% { transform: translate(0px, 0px); }
+}
+
+@keyframes lcfPetZzz {
+  0% { opacity: 0; transform: translate(0px, 2px) scale(0.85); }
+  35% { opacity: 0.95; }
+  100% { opacity: 0; transform: translate(6px, -12px) scale(1.08); }
+}
+
+@keyframes lcfReactJump {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  40% { transform: translateY(-13px) scale(0.95, 1.06); }
+  75% { transform: translateY(1px) scale(1.05, 0.94); }
+}
+
+@keyframes lcfReactDance {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-5px) rotate(-8deg); }
+  75% { transform: translateX(5px) rotate(8deg); }
+}
+
+@keyframes lcfReactSpin {
+  0% { transform: rotateY(0deg) scale(1); }
+  50% { transform: rotateY(180deg) scale(1.08); }
+  100% { transform: rotateY(360deg) scale(1); }
+}
+
+@keyframes lcfFxBurst {
+  0% { opacity: 0; transform: scale(0.65); }
+  20% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 0; transform: scale(1.25) translateY(-6px); }
+}
+
+@keyframes lcfReactSad {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  35% { transform: translateY(5px) rotate(-4deg); }
+  70% { transform: translateY(5px) rotate(-3deg); }
+}
+
+@keyframes lcfReactFall {
+  0% { transform: translateY(0) rotate(0deg); }
+  35% { transform: translateY(7px) rotate(-32deg); }
+  75% { transform: translateY(7px) rotate(-28deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes lcfReactShake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-5px) rotate(-3deg); }
+  75% { transform: translateX(5px) rotate(3deg); }
+}
+
+/* Panel & Toast adaptive placement */
+#lcf-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--lcf-pet-box, 74px) + 10px);
+  width: 430px;
+  max-width: calc(100vw - 24px);
+  max-height: 74vh;
+}
+
+#lcf-root.lcf-panel-down #lcf-panel {
+  bottom: auto;
+  top: calc(var(--lcf-pet-box, 74px) + 10px);
+}
+
+#lcf-root.lcf-panel-left #lcf-panel {
+  right: auto;
+  left: 0;
+}
+
+#lcf-toast {
+  bottom: calc(var(--lcf-pet-box, 74px) + 10px);
+}
+
+#lcf-root.lcf-panel-down #lcf-toast {
+  bottom: auto;
+  top: calc(var(--lcf-pet-box, 74px) + 10px);
+}
+
+#lcf-root.lcf-panel-left #lcf-toast {
+  right: auto;
+  left: 0;
+}
+
+/* V1.7.3 Companion Tab inside Panel */
+#lcf-pet-tab-panel {
+  overflow-y: auto;
+  padding: 10px 12px 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#lcf-pet-tab-panel[hidden] {
+  display: none;
+}
+
+.lcf-pet-card {
+  background: #2a3040;
+  border: 1px solid #3b4252;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.lcf-pet-card-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #e5e7eb;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lcf-pet-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.lcf-pet-stat {
+  background: #171c26;
+  border-radius: 6px;
+  padding: 8px;
+  border: 1px solid #2f3646;
+}
+
+.lcf-pet-stat-val {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f9fafb;
+  display: block;
+}
+
+.lcf-pet-stat-lbl {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.lcf-pet-subline {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #cbd5e1;
+  background: #171c26;
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+
+.lcf-pet-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.lcf-pet-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.lcf-pet-field select,
+.lcf-pet-field input[type="color"] {
+  background: #171c26;
+  color: #e5e7eb;
+  border: 1px solid #3b4252;
+  border-radius: 6px;
+  padding: 5px 7px;
+  font-size: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.lcf-pet-field input[type="color"] {
+  height: 30px;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
+.lcf-pet-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.lcf-pet-mini-btn {
+  background: #171c26;
+  color: #e5e7eb;
+  border: 1px solid #3b4252;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.lcf-pet-mini-btn:hover {
+  border-color: #a78bfa;
+  color: #ffffff;
+}
+
+.lcf-pet-toggles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+}
+
+.lcf-pet-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #e5e7eb;
+  cursor: pointer;
+}
+
+.lcf-pet-toggle.lcf-quiet-master {
+  grid-column: 1 / -1;
+  background: rgba(139, 92, 246, 0.16);
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  border-radius: 6px;
+  padding: 7px 9px;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lcf-pet-stage.lcf-idle-bob .lcf-pet-svg,
+  .lcf-pet-stage.lcf-idle-look .lcf-pet-face-group,
+  .lcf-pet-stage.lcf-idle-sleep .lcf-pet-svg,
+  .lcf-pet-stage.lcf-idle-sleep .lcf-pet-zzz,
+  .lcf-pet-stage.lcf-react-jump .lcf-pet-svg,
+  .lcf-pet-stage.lcf-react-dance .lcf-pet-svg,
+  .lcf-pet-stage.lcf-react-spin .lcf-pet-svg,
+  .lcf-pet-stage.lcf-react-confetti .lcf-pet-fx,
+  .lcf-pet-stage.lcf-react-sad .lcf-pet-svg,
+  .lcf-pet-stage.lcf-react-fall .lcf-pet-svg,
+  .lcf-pet-stage.lcf-react-shake .lcf-pet-svg {
+    animation: none !important;
+  }
+}

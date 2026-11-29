@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>LeetCode Friends - Settings</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 20px; width: 280px; color: #333; }
+    h2 { font-size: 16px; margin-top: 0; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 6px; color: #555; }
+    input[type="text"], input[type="file"] { width: 100%; padding: 8px; box-sizing: border-box; margin-bottom: 14px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; }
+    .avatar-preview { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 1px solid #ccc; display: block; margin-bottom: 10px; background: #eee; }
+    button { background: #2e8b57; color: white; border: none; padding: 10px; width: 100%; border-radius: 4px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #256f44; }
+    .hint { font-size: 11px; color: #777; margin: -8px 0 14px; }
+    .check { display: flex; gap: 8px; align-items: center; font-weight: 500; margin-bottom: 14px; }
+    .check input { margin: 0; }
+    .account { font-size: 14px; margin-bottom: 6px; font-weight: 600; }
+    .adv { margin-bottom: 14px; font-size: 12px; color: #555; }
+    textarea { width: 100%; box-sizing: border-box; font: 11px ui-monospace, Menlo, Consolas, monospace; border: 1px solid #ddd; border-radius: 4px; padding: 6px; }
+    #msg.err { color: #c0392b; }
+    #msg { font-size: 12px; margin-top: 10px; text-align: center; color: #2e8b57; }
+  </style>
+</head>
+<body>
+  <h2>LeetCode Friends Settings</h2>
+  
+  <label>Extension account:</label>
+  <div id="account" class="account">Checking…</div>
+  <div class="hint">Your username comes from your extension account. To sign in, create an account or sign out, open the 👥 panel on leetcode.com.</div>
+
+  <label>Profile Picture:</label>
+  <img id="preview" class="avatar-preview" src="" alt="Preview">
+  <input type="file" id="avatarFile" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/bmp">
+  <div class="hint" id="avatarHint">PNG, JPG, WebP, GIF, AVIF or BMP, up to 10 MB. It's resized and compressed automatically.</div>
+
+  <label class="check"><input type="checkbox" id="shareActivity"> Show my activity (online / last active) to friends</label>
+  <label class="check"><input type="checkbox" id="shareContest"> Show my LeetCode contest rating on the leaderboard</label>
+
+  <button id="save">Save Settings</button>
+  <div id="msg"></div>
+
+  <script src="config.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
