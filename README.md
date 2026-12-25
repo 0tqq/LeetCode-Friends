@@ -12,7 +12,7 @@ Free to use: a Chrome-family extension plus a free Supabase database. Your solut
 
 You don't need any keys or setup. The project settings are already in the download.
 
-### 1. How to Download
+### 1. Download
 
 On this page click the green **Code** button, then **Download ZIP**, and unzip it somewhere you won't delete (for example `Documents/leetcode-friends`).
 
